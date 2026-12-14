@@ -14,6 +14,11 @@ import { AuthService } from '@core/services';
 export class Login {
   error = signal<string | null>(null);
   loading = signal(false);
+  showPassword = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update((v) => !v);
+  }
 
   loginForm = new FormBuilder().group({
     email: ['', [Validators.required, Validators.email]],
